@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>给你的一封邀请 💌</title>
+
+
+    <style>
+        /* =====================================================
+   基础
+===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            font-family:
+                "Microsoft YaHei",
+                "PingFang SC",
+                sans-serif;
+
+            color: #654656;
+
+            background:
+                radial-gradient(circle at 15% 20%,
+                    #ffe1eb 0,
+                    transparent 28%),
+
+                radial-gradient(circle at 85% 80%,
+                    #e8dcff 0,
+                    transparent 30%),
+
+                linear-gradient(135deg,
+                    #fff8fa,
+                    #faf3ff);
+        }
+
+
+        /* =====================================================
+   背景
+===================================================== */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            opacity: .3;
+
+            background-image:
+                radial-gradient(#ffadc2 1px,
+                    transparent 1px);
+
+            background-size: 28px 28px;
+        }
+
+
+        /* =====================================================
+   背景装饰
+===================================================== */
+
+        .bg-decoration {
+
+            position: fixed;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            opacity: .5;
+
+            animation:
+                decorationFloat 5s ease-in-out infinite;
+        }
+
+
+        @keyframes decorationFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0) rotate(-8deg);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-15px) rotate(8deg);
+            }
+        }
+
+
+        /* =====================================================
+   页面
+===================================================== */
+
+        .page {
+
+            position: relative;
+
+            z-index: 5;
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        /* =====================================================
+   卡片
+===================================================== */
+
+        .card {
+
+            width:
+                min(92vw, 470px);
+
+            padding:
+                45px 30px 35px;
+
+            text-align: center;
+
+            background:
+                rgba(255,
+                    255,
+                    255,
+                    .88);
+
+            border:
+                1px solid rgba(255,
+                    255,
+                    255,
+                    .9);
+
+            border-radius:
+                35px;
+
+            box-shadow:
+                0 30px 80px rgba(155,
+                    89,
+                    117,
+                    .18);
+
+            backdrop-filter:
+                blur(20px);
+
+            animation:
+                cardAppear .8s ease;
+        }
+
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px) scale(.94);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0) scale(1);
+            }
+        }
+
+
+        /* =====================================================
+   小熊
+===================================================== */
+
+        .bear {
+
+            display: inline-block;
+
+            font-size: 82px;
+
+            margin-bottom: 15px;
+
+            animation:
+                bearFloat 2.5s ease-in-out infinite;
+        }
+
+
+        @keyframes bearFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0) rotate(-2deg);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-10px) rotate(3deg);
+            }
+        }
+
+
+        /* =====================================================
+   标题
+===================================================== */
+
+        .title {
+
+            font-size: 31px;
+
+            font-weight: 700;
+
+            color: #5f3d4e;
+
+            line-height: 1.4;
+
+            margin-bottom: 14px;
+        }
+
+
+        .description {
+
+            font-size: 15px;
+
+            line-height: 1.9;
+
+            color: #997987;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =====================================================
+   按钮
+===================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+        }
+
+
+        button {
+
+            border: none;
+
+            outline: none;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            padding:
+                14px 28px;
+
+            border-radius:
+                999px;
+
+            transition:
+                transform .25s,
+                box-shadow .25s;
+        }
+
+
+        button:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .accept-btn {
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #ff6f91,
+                    #ff9fb5);
+
+            box-shadow:
+                0 10px 25px rgba(255,
+                    105,
+                    140,
+                    .25);
+        }
+
+
+        .reject-btn {
+
+            color:
+                #806578;
+
+            background:
+                #f1e7f5;
+        }
+
+
+        .small-tip {
+
+            margin-top: 22px;
+
+            color:
+                #c4a5b4;
+
+            font-size:
+                12px;
+        }
+
+
+        /* =====================================================
+   卡片抖动
+===================================================== */
+
+        .shake {
+
+            animation:
+                shake .5s;
+        }
+
+
+        @keyframes shake {
+
+            0% {
+                transform: translateX(0);
+            }
+
+            15% {
+                transform: translateX(-12px) rotate(-1deg);
+            }
+
+            30% {
+                transform: translateX(12px) rotate(1deg);
+            }
+
+            45% {
+                transform: translateX(-10px) rotate(-1deg);
+            }
+
+            60% {
+                transform: translateX(10px) rotate(1deg);
+            }
+
+            75% {
+                transform: translateX(-6px);
+            }
+
+            90% {
+                transform: translateX(6px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+
+        /* =====================================================
+   弹窗
+===================================================== */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 100;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(65,
+                    39,
+                    52,
+                    .3);
+
+            backdrop-filter:
+                blur(7px);
+        }
+
+
+        .modal.active {
+
+            display: flex;
+        }
+
+
+        .modal-box {
+
+            width:
+                min(90vw, 400px);
+
+            padding:
+                30px 25px;
+
+            text-align:
+                center;
+
+            background:
+                white;
+
+            border-radius:
+                30px;
+
+            box-shadow:
+                0 30px 80px rgba(60,
+                    30,
+                    45,
+                    .25);
+
+            animation:
+                modalPop .4s cubic-bezier(.2,
+                    1.4,
+                    .4,
+                    1);
+        }
+
+
+        @keyframes modalPop {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(.7) translateY(20px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1) translateY(0);
+            }
+        }
+
+
+        .modal-icon {
+
+            font-size:
+                55px;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .modal-title {
+
+            font-size:
+                23px;
+
+            color:
+                #5d3d4d;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .modal-text {
+
+            min-height:
+                52px;
+
+            font-size:
+                14px;
+
+            line-height:
+                1.8;
+
+            color:
+                #967582;
+        }
+
+
+        .modal-buttons {
+
+            display:
+                flex;
+
+            gap:
+                10px;
+
+            margin-top:
+                23px;
+        }
+
+
+        .modal-buttons button {
+
+            flex:
+                1;
+
+            padding:
+                12px 8px;
+
+            font-size:
+                14px;
+        }
+
+
+        .modal-yes {
+
+            color:
+                white;
+
+            background:
+                linear-gradient(135deg,
+                    #ff718f,
+                    #ff9fb4);
+        }
+
+
+        .modal-no {
+
+            color:
+                #806578;
+
+            background:
+                #f3ebf5;
+
+            position:
+                relative;
+        }
+
+
+        /* =====================================================
+   💨 超大臭屁
+===================================================== */
+
+        #fartEffect {
+
+            position:
+                fixed;
+
+            left:
+                50%;
+
+            top:
+                45%;
+
+            z-index:
+                300;
+
+            display:
+                none;
+
+            width:
+                100vw;
+
+            text-align:
+                center;
+
+            pointer-events:
+                none;
+
+            transform:
+                translate(-50%, -50%);
+        }
+
+
+        #fartEffect.show {
+
+            display:
+                block;
+
+            animation:
+                fartAppear 1.5s ease-out forwards;
+        }
+
+
+        /* 巨大屁云 */
+
+        .fart-cloud {
+
+            font-size:
+                clamp(110px,
+                    25vw,
+                    190px);
+
+            line-height:
+                1;
+
+            filter:
+                drop-shadow(0 12px 15px rgba(70,
+                        60,
+                        60,
+                        .22));
+
+            animation:
+                fartCloudShake .25s infinite alternate;
+        }
+
+
+        @keyframes fartCloudShake {
+
+            from {
+
+                transform:
+                    rotate(-4deg) scale(.95);
+            }
+
+            to {
+
+                transform:
+                    rotate(4deg) scale(1.05);
+            }
+        }
+
+
+        /* 屁文字 */
+
+        .fart-text {
+
+            display:
+                inline-block;
+
+            margin-top:
+                5px;
+
+            padding:
+                10px 22px;
+
+            border-radius:
+                999px;
+
+            background:
+                rgba(65,
+                    55,
+                    60,
+                    .9);
+
+            color:
+                white;
+
+            font-size:
+                18px;
+
+            font-weight:
+                bold;
+
+            box-shadow:
+                0 8px 25px rgba(0,
+                    0,
+                    0,
+                    .2);
+
+            animation:
+                fartTextPop .4s .15s both;
+        }
+
+
+        @keyframes fartTextPop {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    scale(.5);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        @keyframes fartAppear {
+
+            0% {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(-50%,
+                        -50%) scale(.25);
+            }
+
+            15% {
+
+                opacity:
+                    1;
+
+                transform:
+                    translate(-50%,
+                        -50%) scale(1.15);
+            }
+
+            35% {
+
+                transform:
+                    translate(-50%,
+                        -55%) scale(1);
+            }
+
+            65% {
+
+                transform:
+                    translate(-50%,
+                        -65%) scale(1.15);
+            }
+
+            100% {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(-50%,
+                        -100%) scale(1.5);
+            }
+        }
+
+
+        /* =====================================================
+   臭屁粒子
+===================================================== */
+
+        .fart-particle {
+
+            position:
+                fixed;
+
+            z-index:
+                290;
+
+            pointer-events:
+                none;
+
+            font-size:
+                25px;
+
+            animation:
+                fartParticle 1.2s ease-out forwards;
+        }
+
+
+        @keyframes fartParticle {
+
+            0% {
+
+                opacity:
+                    1;
+
+                transform:
+                    translate(0, 0) scale(.5);
+            }
+
+            100% {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(var(--x),
+                        var(--y)) scale(1.5) rotate(30deg);
+            }
+        }
+
+
+        /* =====================================================
+   欢迎页面
+===================================================== */
+
+        .success-page {
+
+            display:
+                none;
+        }
+
+
+        .success-page.active {
+
+            display:
+                flex;
+        }
+
+
+        .success-card {
+
+            width:
+                min(92vw, 480px);
+
+            padding:
+                45px 30px;
+
+            text-align:
+                center;
+
+            background:
+                rgba(255,
+                    255,
+                    255,
+                    .9);
+
+            border-radius:
+                35px;
+
+            box-shadow:
+                0 30px 80px rgba(155,
+                    89,
+                    117,
+                    .2);
+
+            animation:
+                successAppear .8s ease;
+        }
+
+
+        @keyframes successAppear {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    scale(.8);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        .success-emoji {
+
+            font-size:
+                90px;
+
+            animation:
+                successJump 1s ease-in-out infinite alternate;
+        }
+
+
+        @keyframes successJump {
+
+            from {
+
+                transform:
+                    translateY(0);
+            }
+
+            to {
+
+                transform:
+                    translateY(-12px) rotate(5deg);
+            }
+        }
+
+
+        .success-title {
+
+            margin-top:
+                10px;
+
+            font-size:
+                40px;
+
+            color:
+                #ff6388;
+        }
+
+
+        .success-text {
+
+            margin-top:
+                12px;
+
+            color:
+                #987483;
+
+            line-height:
+                1.9;
+        }
+
+
+        .date-card {
+
+            margin-top:
+                22px;
+
+            padding:
+                18px;
+
+            border-radius:
+                20px;
+
+            background:
+                #fff3f6;
+
+            color:
+                #886676;
+
+            line-height:
+                1.9;
+
+            font-size:
+                14px;
+        }
+
+
+        .start-btn {
+
+            width:
+                100%;
+
+            margin-top:
+                20px;
+
+            color:
+                white;
+
+            background:
+                linear-gradient(135deg,
+                    #ff6f91,
+                    #ffabbc);
+
+            box-shadow:
+                0 10px 25px rgba(255,
+                    105,
+                    140,
+                    .25);
+        }
+
+
+        /* =====================================================
+   漂浮爱心
+===================================================== */
+
+        .heart {
+
+            position:
+                fixed;
+
+            bottom:
+                -40px;
+
+            z-index:
+                200;
+
+            pointer-events:
+                none;
+
+            animation:
+                heartFloat linear forwards;
+        }
+
+
+        @keyframes heartFloat {
+
+            0% {
+
+                transform:
+                    translateY(0) rotate(0deg);
+
+                opacity:
+                    1;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-110vh) rotate(30deg);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        /* =====================================================
+   点击爱心
+===================================================== */
+
+        .burst {
+
+            position:
+                fixed;
+
+            z-index:
+                500;
+
+            pointer-events:
+                none;
+
+            font-size:
+                20px;
+
+            animation:
+                burstAnimation .8s ease-out forwards;
+        }
+
+
+        @keyframes burstAnimation {
+
+            to {
+
+                transform:
+                    translate(var(--x),
+                        var(--y)) scale(.2) rotate(40deg);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        /* =====================================================
+   手机
+===================================================== */
+
+        @media(max-width:500px) {
+
+            .card,
+            .success-card {
+
+                padding:
+                    35px 22px;
+            }
+
+
+            .bear {
+
+                font-size:
+                    70px;
+            }
+
+
+            .title {
+
+                font-size:
+                    27px;
+            }
+
+
+            .buttons {
+
+                gap:
+                    10px;
+            }
+
+
+            button {
+
+                padding:
+                    13px 20px;
+            }
+
+
+            .success-title {
+
+                font-size:
+                    34px;
+            }
+
+
+            .fart-text {
+
+                font-size:
+                    15px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     背景装饰
+===================================================== -->
+
+    <div class="bg-decoration" style="
+        left:8%;
+        top:15%;
+        font-size:28px;
+    ">
+        💗
+    </div>
+
+
+    <div class="bg-decoration" style="
+        right:10%;
+        top:25%;
+        font-size:22px;
+        animation-delay:1s;
+    ">
+        💕
+    </div>
+
+
+    <div class="bg-decoration" style="
+        left:15%;
+        bottom:18%;
+        font-size:25px;
+        animation-delay:2s;
+    ">
+        🌸
+    </div>
+
+
+    <div class="bg-decoration" style="
+        right:13%;
+        bottom:15%;
+        font-size:30px;
+        animation-delay:1.5s;
+    ">
+        💖
+    </div>
+
+
+
+    <!-- =====================================================
+     邀请页面
+===================================================== -->
+
+    <section class="page" id="invitePage">
+
+
+        <div class="card" id="inviteCard">
+
+
+            <div class="bear" id="bear">
+
+                🧸
+
+            </div>
+
+
+            <h1 class="title">
+
+                可以和我约会吗？
+
+            </h1>
+
+
+            <p class="description">
+
+                我有一件很重要的小事想问你……<br>
+
+                要不要给我一个和你见面的机会？💗
+
+            </p>
+
+
+            <div class="buttons">
+
+
+                <button class="accept-btn" onclick="acceptDate()">
+
+                    当然可以 💕
+
+                </button>
+
+
+                <button class="reject-btn" onclick="rejectDate()">
+
+                    再考虑一下
+
+                </button>
+
+
+            </div>
+
+
+            <p class="small-tip">
+
+                偷偷告诉你：拒绝按钮好像不太聪明 🤫
+
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     拒绝弹窗
+===================================================== -->
+
+    <div class="modal" id="modal">
+
+
+        <div class="modal-box">
+
+
+            <div class="modal-icon" id="modalIcon">
+
+                🥺
+
+            </div>
+
+
+            <h2 class="modal-title" id="modalTitle">
+
+                真的要拒绝我吗？
+
+            </h2>
+
+
+            <p class="modal-text" id="modalText">
+
+                我可是鼓起了很大的勇气才发出这份邀请的……
+
+            </p>
+
+
+            <div class="modal-buttons">
+
+
+                <button class="modal-yes" id="yesButton" onclick="acceptDate()">
+
+                    好啦好啦 💕
+
+                </button>
+
+
+                <button class="modal-no" id="noButton" onclick="rejectDate()">
+
+                    我再想想
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+     💨 臭屁
+===================================================== -->
+
+    <div id="fartEffect">
+
+
+        <div class="fart-cloud" id="fartCloud">
+
+            💨
+
+        </div>
+
+
+        <div class="fart-text" id="fartText">
+
+            噗————————！
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+     欢迎页面
+===================================================== -->
+
+    <section class="page success-page" id="successPage">
+
+
+        <div class="success-card">
+
+
+            <div class="success-emoji">
+
+                🥰
+
+            </div>
+
+
+            <h1 class="success-title">
+
+                欢迎你！
+
+            </h1>
+
+
+            <p class="success-text">
+
+                恭喜你成功解锁了我们的约会资格 💗<br>
+
+                这次不许反悔啦！
+
+            </p>
+
+
+            <div class="date-card">
+
+                📅 日期：等你选一个喜欢的日子<br>
+
+                📍 地点：等你决定<br>
+
+                🍰 必备项目：好吃的 + 好玩的 + 你
+
+            </div>
+
+
+            <button class="start-btn" onclick="celebrate()">
+
+                开启我们的约会吧 ✨
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <script>
+
+        /* =====================================================
+           拒绝次数
+        ===================================================== */
+
+        let rejectCount = 0;
+
+
+        /* =====================================================
+           剧情
+        ===================================================== */
+
+        const scenes = [
+
+            {
+                icon: "🥺",
+
+                title:
+                    "真的要拒绝我吗？",
+
+                text:
+                    "我可是鼓起了很大的勇气才发出这份邀请的……",
+
+                yes:
+                    "好啦好啦 💕",
+
+                no:
+                    "我再想想"
+            },
+
+
+            {
+                icon: "🐰",
+
+                title:
+                    "你忍心让我失望吗？",
+
+                text:
+                    "就一次嘛～我保证这会是一次很开心的约会！",
+
+                yes:
+                    "那就答应你",
+
+                no:
+                    "还是不要"
+            },
+
+
+            {
+                icon: "🥹",
+
+                title:
+                    "再给我一次机会嘛……",
+
+                text:
+                    "我已经开始期待见到你的那一刻了。",
+
+                yes:
+                    "好吧好吧 💗",
+
+                no:
+                    "继续拒绝"
+            },
+
+
+            {
+                icon: "💔",
+
+                title:
+                    "我的心碎成小饼干了……",
+
+                text:
+                    "真的真的不考虑一下吗？最后一次哦！",
+
+                yes:
+                    "我心软了",
+
+                no:
+                    "我偏不"
+            },
+
+
+            {
+                icon: "😤",
+
+                title:
+                    "哼！那我不理你了！",
+
+                text:
+                    "……不过5秒以后我还是会回来问你的。",
+
+                yes:
+                    "好啦，答应你",
+
+                no:
+                    "我就不答应"
+            },
+
+
+            {
+                icon: "😳",
+
+                title:
+                    "警告：拒绝次数过多！",
+
+                text:
+                    "系统检测到你其实只是害羞，不是真的想拒绝。",
+
+                yes:
+                    "被你发现了",
+
+                no:
+                    "才不是！"
+            },
+
+
+            {
+                icon: "🤭",
+
+                title:
+                    "好巧，我也不接受你的拒绝",
+
+                text:
+                    "请选择：A. 和我约会　B. 和我约会",
+
+                yes:
+                    "A！",
+
+                no:
+                    "B！"
+            }
+
+        ];
+
+
+
+        /* =====================================================
+           臭屁剧情
+        ===================================================== */
+
+        const fartScenes = [
+
+            {
+                cloud:
+                    "💨",
+
+                text:
+                    "噗————————！"
+            },
+
+
+            {
+                cloud:
+                    "💨💨",
+
+                text:
+                    "噗噗！你居然拒绝我！"
+            },
+
+
+            {
+                cloud:
+                    "🌪️💨",
+
+                text:
+                    "大屁警告！！！"
+            },
+
+
+            {
+                cloud:
+                    "💨💨💨",
+
+                text:
+                    "臭屁攻击！！！"
+            },
+
+
+            {
+                cloud:
+                    "☁️💨💨",
+
+                text:
+                    "终极臭屁！你还敢拒绝？😤"
+            }
+
+        ];
+
+
+
+        /* =====================================================
+           点击拒绝
+        ===================================================== */
+
+        function rejectDate() {
+
+
+            rejectCount++;
+
+
+            /*
+               臭屁
+            */
+
+            showFart();
+
+
+            /*
+               播放音效
+            */
+
+            playFartSound(
+                rejectCount
+            );
+
+
+            /*
+               卡片抖动
+            */
+
+            const card =
+                document.getElementById(
+                    "inviteCard"
+                );
+
+
+            card.classList.remove(
+                "shake"
+            );
+
+
+            void card.offsetWidth;
+
+
+            card.classList.add(
+                "shake"
+            );
+
+
+            /*
+               当前剧情
+            */
+
+            const index =
+                Math.min(
+                    rejectCount - 1,
+                    scenes.length - 1
+                );
+
+
+            const scene =
+                scenes[index];
+
+
+            /*
+               更新弹窗
+            */
+
+            document.getElementById(
+                "modalIcon"
+            ).textContent =
+                scene.icon;
+
+
+            document.getElementById(
+                "modalTitle"
+            ).textContent =
+                scene.title;
+
+
+            document.getElementById(
+                "modalText"
+            ).textContent =
+                scene.text;
+
+
+            document.getElementById(
+                "yesButton"
+            ).textContent =
+                scene.yes;
+
+
+            document.getElementById(
+                "noButton"
+            ).textContent =
+                scene.no;
+
+
+            /*
+               打开弹窗
+            */
+
+            document.getElementById(
+                "modal"
+            ).classList.add(
+                "active"
+            );
+
+
+            /*
+               第五次开始逃跑
+            */
+
+            if (
+                rejectCount >= 5
+            ) {
+
+                const button =
+                    document.getElementById(
+                        "noButton"
+                    );
+
+
+                button.onmouseenter =
+                    escapeButton;
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           💨 显示臭屁
+        ===================================================== */
+
+        function showFart() {
+
+
+            const effect =
+                document.getElementById(
+                    "fartEffect"
+                );
+
+
+            const cloud =
+                document.getElementById(
+                    "fartCloud"
+                );
+
+
+            const text =
+                document.getElementById(
+                    "fartText"
+                );
+
+
+            /*
+               获取剧情
+            */
+
+            const index =
+                Math.min(
+                    rejectCount - 1,
+                    fartScenes.length - 1
+                );
+
+
+            const scene =
+                fartScenes[index];
+
+
+            cloud.textContent =
+                scene.cloud;
+
+
+            text.textContent =
+                scene.text;
+
+
+            /*
+               重新触发动画
+            */
+
+            effect.classList.remove(
+                "show"
+            );
+
+
+            void effect.offsetWidth;
+
+
+            effect.classList.add(
+                "show"
+            );
+
+
+            /*
+               创建屁粒子
+            */
+
+            createFartParticles(
+                rejectCount
+            );
+
+
+            /*
+               动画结束
+            */
+
+            setTimeout(
+                () => {
+
+                    effect.classList.remove(
+                        "show"
+                    );
+
+                },
+                1500
+            );
+
+        }
+
+
+
+        /* =====================================================
+           💨 屁粒子
+        ===================================================== */
+
+        function createFartParticles(
+            count
+        ) {
+
+
+            const amount =
+                Math.min(
+                    8 + count * 3,
+                    25
+                );
+
+
+            for (
+                let i = 0;
+                i < amount;
+                i++
+            ) {
+
+
+                const particle =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                particle.className =
+                    "fart-particle";
+
+
+                particle.textContent =
+                    [
+                        "💨",
+                        "💨",
+                        "☁️",
+                        "🫧"
+                    ][
+                    Math.floor(
+                        Math.random() * 4
+                    )
+                    ];
+
+
+                particle.style.left =
+                    (
+                        50 +
+                        Math.random() * 20 -
+                        10
+                    ) +
+                    "vw";
+
+
+                particle.style.top =
+                    (
+                        50 +
+                        Math.random() * 10 -
+                        5
+                    ) +
+                    "vh";
+
+
+                particle.style.setProperty(
+                    "--x",
+                    (
+                        Math.random() * 400 -
+                        200
+                    ) +
+                    "px"
+                );
+
+
+                particle.style.setProperty(
+                    "--y",
+                    (
+                        Math.random() * -300 -
+                        50
+                    ) +
+                    "px"
+                );
+
+
+                document.body.appendChild(
+                    particle
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        particle.remove();
+
+                    },
+                    1300
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           🔊 放屁音效
+        ===================================================== */
+
+        function playFartSound(
+            level
+        ) {
+
+
+            /*
+               创建 AudioContext
+        
+               浏览器通常要求声音
+               必须由用户点击触发。
+        
+               rejectDate()
+               正好是点击触发。
+            */
+
+            const AudioContext =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+
+            if (!AudioContext) {
+
+                return;
+
+            }
+
+
+            const audio =
+                new AudioContext();
+
+
+            /*
+               主振荡器
+            */
+
+            const oscillator =
+                audio.createOscillator();
+
+
+            /*
+               音量
+            */
+
+            const gain =
+                audio.createGain();
+
+
+            /*
+               滤波器
+            */
+
+            const filter =
+                audio.createBiquadFilter();
+
+
+            filter.type =
+                "lowpass";
+
+
+            filter.frequency.value =
+                550;
+
+
+            oscillator.type =
+                "sawtooth";
+
+
+            /*
+               根据拒绝次数
+               让声音越来越夸张
+            */
+
+            const startFreq =
+                Math.max(
+                    75 - level * 4,
+                    35
+                );
+
+
+            const endFreq =
+                Math.max(
+                    32 - level * 2,
+                    18
+                );
+
+
+            oscillator.frequency.setValueAtTime(
+                startFreq,
+                audio.currentTime
+            );
+
+
+            oscillator.frequency.exponentialRampToValueAtTime(
+                endFreq,
+                audio.currentTime + 0.75
+            );
+
+
+            /*
+               音量包络
+            */
+
+            gain.gain.setValueAtTime(
+                0,
+                audio.currentTime
+            );
+
+
+            gain.gain.linearRampToValueAtTime(
+                0.65,
+                audio.currentTime + 0.04
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.18,
+                audio.currentTime + 0.35
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audio.currentTime + 1.0
+            );
+
+
+            /*
+               连接
+            */
+
+            oscillator
+                .connect(filter)
+                .connect(gain)
+                .connect(audio.destination);
+
+
+            oscillator.start();
+
+
+            oscillator.stop(
+                audio.currentTime + 1.05
+            );
+
+
+            /*
+               结束后关闭
+            */
+
+            setTimeout(
+                () => {
+
+                    audio.close();
+
+                },
+                1300
+            );
+
+        }
+
+
+
+        /* =====================================================
+           🏃 拒绝按钮逃跑
+        ===================================================== */
+
+        function escapeButton(
+            event
+        ) {
+
+
+            const button =
+                event.target;
+
+
+            const x =
+                Math.random() *
+                180 -
+                90;
+
+
+            const y =
+                Math.random() *
+                110 -
+                55;
+
+
+            button.style.transform =
+                `
+        translate(
+            ${x}px,
+            ${y}px
+        )
+        `;
+
+        }
+
+
+
+        /* =====================================================
+           💕 接受
+        ===================================================== */
+
+        function acceptDate() {
+
+
+            /*
+               关闭弹窗
+            */
+
+            document.getElementById(
+                "modal"
+            ).classList.remove(
+                "active"
+            );
+
+
+            /*
+               隐藏邀请页
+            */
+
+            document.getElementById(
+                "invitePage"
+            ).style.display =
+                "none";
+
+
+            /*
+               欢迎页面
+            */
+
+            document.getElementById(
+                "successPage"
+            ).classList.add(
+                "active"
+            );
+
+
+            /*
+               爱心雨
+            */
+
+            for (
+                let i = 0;
+                i < 35;
+                i++
+            ) {
+
+                setTimeout(
+                    () => {
+
+                        createHeart();
+
+                    },
+                    i * 65
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           🎉 庆祝
+        ===================================================== */
+
+        function celebrate() {
+
+
+            for (
+                let i = 0;
+                i < 70;
+                i++
+            ) {
+
+                setTimeout(
+                    () => {
+
+                        createHeart();
+
+                    },
+                    i * 40
+                );
+
+            }
+
+
+            for (
+                let i = 0;
+                i < 20;
+                i++
+            ) {
+
+                setTimeout(
+                    () => {
+
+                        createRandomBurst();
+
+                    },
+                    i * 100
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           ❤️ 漂浮爱心
+        ===================================================== */
+
+        function createHeart() {
+
+
+            const heart =
+                document.createElement(
+                    "div"
+                );
+
+
+            heart.className =
+                "heart";
+
+
+            const emojis = [
+
+                "💗",
+                "💕",
+                "💖",
+                "💓",
+                "💞",
+                "🌸",
+                "✨"
+
+            ];
+
+
+            heart.textContent =
+                emojis[
+                Math.floor(
+                    Math.random() *
+                    emojis.length
+                )
+                ];
+
+
+            heart.style.left =
+                Math.random() *
+                100 +
+                "vw";
+
+
+            heart.style.fontSize =
+                (
+                    14 +
+                    Math.random() *
+                    20
+                ) +
+                "px";
+
+
+            heart.style.animationDuration =
+                (
+                    3 +
+                    Math.random() *
+                    3
+                ) +
+                "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(
+                () => {
+
+                    heart.remove();
+
+                },
+                7000
+            );
+
+        }
+
+
+
+        /* =====================================================
+           ❤️ 随机爱心爆炸
+        ===================================================== */
+
+        function createRandomBurst() {
+
+
+            const x =
+                Math.random() *
+                window.innerWidth;
+
+
+            const y =
+                Math.random() *
+                window.innerHeight;
+
+
+            for (
+                let i = 0;
+                i < 5;
+                i++
+            ) {
+
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "burst";
+
+
+                heart.textContent =
+                    "💗";
+
+
+                heart.style.left =
+                    x + "px";
+
+
+                heart.style.top =
+                    y + "px";
+
+
+                heart.style.setProperty(
+                    "--x",
+                    (
+                        Math.random() *
+                        150 -
+                        75
+                    ) +
+                    "px"
+                );
+
+
+                heart.style.setProperty(
+                    "--y",
+                    (
+                        Math.random() *
+                        150 -
+                        75
+                    ) +
+                    "px"
+                );
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        heart.remove();
+
+                    },
+                    800
+                );
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           ❤️ 点击按钮爱心
+        ===================================================== */
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+
+                if (
+                    event.target.tagName !==
+                    "BUTTON"
+                ) {
+
+                    return;
+
+                }
+
+
+                for (
+                    let i = 0;
+                    i < 6;
+                    i++
+                ) {
+
+
+                    const heart =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    heart.className =
+                        "burst";
+
+
+                    heart.textContent =
+                        "♥";
+
+
+                    heart.style.left =
+                        event.clientX +
+                        "px";
+
+
+                    heart.style.top =
+                        event.clientY +
+                        "px";
+
+
+                    heart.style.setProperty(
+                        "--x",
+                        (
+                            Math.random() *
+                            120 -
+                            60
+                        ) +
+                        "px"
+                    );
+
+
+                    heart.style.setProperty(
+                        "--y",
+                        (
+                            Math.random() *
+                            -120 -
+                            20
+                        ) +
+                        "px"
+                    );
+
+
+                    document.body.appendChild(
+                        heart
+                    );
+
+
+                    setTimeout(
+                        () => {
+
+                            heart.remove();
+
+                        },
+                        800
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =====================================================
+           背景爱心
+        ===================================================== */
+
+        setInterval(
+            () => {
+
+                createHeart();
+
+            },
+            1300
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>
